@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Docling options follow the document engine.** In Settings → Content Processing, OCR, formulas, image descriptions and the vision endpoint fields are disabled while the document engine is **Simple**, which never uses them, with a hint explaining why. Their saved values are kept (#1651)
 
 ### Fixed
+- The source installation guides now use `127.0.0.1` for SurrealDB started with `make database`, matching the address published by Docker Compose (#1664).
 - **The back button on a source page is translated.** It always read "Back to Sources" in English, whatever the interface language; it now uses the translated "Back" label (#1685)
 - **Collapsing a column on desktop no longer hides it on mobile.** A Sources or Notes column collapsed on desktop opened as a narrow strip in the notebook's mobile tabs, and expanding it there changed the desktop preference. The mobile tabs now always show the full list (#1689)
 - **More of the interface follows the selected language.** The validation messages of the Add Source form, the tooltips for collapsing and expanding the notebook columns, and the "Select credential" placeholder in the delete-credential dialog were always in English (#1687)
