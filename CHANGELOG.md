@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Docling options follow the document engine.** In Settings → Content Processing, OCR, formulas, image descriptions and the vision endpoint fields are disabled while the document engine is **Simple**, which never uses them, with a hint explaining why. Their saved values are kept (#1651)
 
 ### Fixed
+- **Retry is refused while a source's job is still waiting in the queue.** `POST /api/sources/{id}/retry` checked for a `queued` command status, which surreal-commands never reports: a job waiting in the queue is `new`. A retry was therefore accepted while the original job was still queued, and the source could be processed twice in parallel. The check now refuses the retry while the command is `new` or `running`, and concurrent retries of one source are serialised so two of them can no longer both pass the check and queue two jobs (#1697)
 - The source installation guides now use `127.0.0.1` for SurrealDB started with `make database`, matching the address published by Docker Compose (#1664).
 - **The back button on a source page is translated.** It always read "Back to Sources" in English, whatever the interface language; it now uses the translated "Back" label (#1685)
 - **Collapsing a column on desktop no longer hides it on mobile.** A Sources or Notes column collapsed on desktop opened as a narrow strip in the notebook's mobile tabs, and expanding it there changed the desktop preference. The mobile tabs now always show the full list (#1689)
